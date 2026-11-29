@@ -40,6 +40,15 @@
 	{#each paragraphs as paragraph}
 		<p class="text">{@html parseInline(paragraph)}</p>
 	{/each}
+
+	{#each artwork.images as image, i}
+		<enhanced:img
+			class="image"
+			src={image}
+			sizes="(min-width: 40rem) 36rem, 100vw"
+			alt="{artwork.title} by {artwork.artist}, image {i + 1}"
+		/>
+	{/each}
 </main>
 
 <style>
@@ -105,6 +114,13 @@
 	.details {
 		margin: -1.25rem 0 2rem;
 		line-height: 1.6;
+	}
+
+	.image {
+		display: block;
+		width: 100%;
+		height: auto;
+		margin-top: 2rem;
 	}
 
 	.text {

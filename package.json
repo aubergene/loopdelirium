@@ -13,11 +13,13 @@
 		"lint": "prettier --check .",
 		"convert-font": "tsx scripts/convert-font.ts",
 		"release": "vite build && gh-pages -d build -t",
-		"fetch-artworks": "tsx scripts/fetch-artworks.ts"
+		"fetch-artworks": "tsx scripts/fetch-artworks.ts",
+		"fetch-images": "tsx scripts/fetch-images.ts"
 	},
 	"devDependencies": {
 		"@sveltejs/adapter-auto": "^8.0.0",
 		"@sveltejs/adapter-static": "^4.0.0",
+		"@sveltejs/enhanced-img": "^1.0.1",
 		"@sveltejs/kit": "^3.0.0",
 		"@sveltejs/vite-plugin-svelte": "^7.0.0",
 		"@types/d3-dsv": "^3.0.7",
@@ -29,6 +31,7 @@
 		"marked": "^18.1.1",
 		"prettier": "^3.9.10",
 		"prettier-plugin-svelte": "^4.1.1",
+		"sharp": "^0.35.6",
 		"svelte": "^5.57.2",
 		"svelte-check": "^4.7.7",
 		"svelte-qrcode": "^1.0.1",

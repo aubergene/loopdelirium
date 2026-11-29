@@ -58,6 +58,18 @@ pnpm fetch-artworks path/to/sheet.csv  # or use a local export
 This writes `src/lib/data/staying-with-the-friction-artworks.csv`, keeping only the
 id, artist, title and label text. The sheet's install logistics stay out of the repo.
 
+Artwork images come from a shared Google Drive folder, with files named `<id>-<n>.jpg`
+(e.g. `7-1.jpg`, `7-2.jpg`):
+
+```bash
+pnpm fetch-images
+```
+
+This saves them, upright, at most 2400px and without metadata, in
+`src/lib/images/staying-with-the-friction/`. At build time `@sveltejs/enhanced-img`
+makes the responsive AVIF/WebP/JPEG sizes. The folder must be shared as "Anyone with
+the link".
+
 ## Fonts
 
 The logo is drawn from glyph outlines in `static/fonts/google-sans-light.json`,

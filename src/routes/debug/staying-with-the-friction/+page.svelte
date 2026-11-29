@@ -4,6 +4,7 @@
 
 	const fields = ['title', 'artist', 'year', 'medium', 'instagram', 'label'] as const;
 	const missing = (field: (typeof fields)[number]) => artworks.filter((a) => !a[field]).length;
+	const withoutImages = artworks.filter((a) => !a.images.length).length;
 	const built = new Date().toLocaleString('en-GB', { timeZone: 'Europe/London' });
 </script>
 
@@ -19,7 +20,7 @@
 		{fields
 			.filter((f) => missing(f))
 			.map((f) => `${f} ${missing(f)}`)
-			.join(', ')}
+			.join(', ')}, images {withoutImages}
 	</p>
 
 	<table>
@@ -27,6 +28,7 @@
 			<tr>
 				<th>id</th>
 				{#each fields as field}<th>{field}</th>{/each}
+				<th>images</th>
 			</tr>
 		</thead>
 		<tbody>
@@ -39,6 +41,11 @@
 					{#each fields as field}
 						<td class:empty={!artwork[field]} class={field}>{artwork[field] || '—'}</td>
 					{/each}
+					<td class="images" class:empty={!artwork.images.length}>
+						{#each artwork.images as image}
+							<enhanced:img src={image} sizes="6rem" alt="" />
+						{:else}—{/each}
+					</td>
 				</tr>
 			{/each}
 		</tbody>
@@ -86,6 +93,17 @@
 	.label {
 		min-width: 24rem;
 		white-space: pre-line;
+	}
+
+	.images {
+		min-width: 13rem;
+	}
+
+	.images :global(img) {
+		width: 6rem;
+		height: 6rem;
+		margin: 0 0.3rem 0.3rem 0;
+		object-fit: cover;
 	}
 
 	.empty {
