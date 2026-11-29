@@ -24,7 +24,13 @@
 	<p class="artist">
 		{artwork.artist}
 		{#if artwork.instagram}
-			<a href="https://www.instagram.com/{artwork.instagram}">@{artwork.instagram}</a>
+			<a href="https://www.instagram.com/{artwork.instagram}">
+				<svg viewBox="0 0 24 24" aria-hidden="true">
+					<rect x="3" y="3" width="18" height="18" rx="5" />
+					<circle cx="12" cy="12" r="4.2" />
+					<circle class="dot" cx="17.3" cy="6.7" r="0.6" />
+				</svg>@{artwork.instagram}</a
+			>
 		{/if}
 	</p>
 	{#if artwork.medium || artwork.year}
@@ -79,6 +85,21 @@
 	.artist a:hover,
 	.artist a:focus-visible {
 		color: var(--fg);
+	}
+
+	.artist svg {
+		width: 1em;
+		height: 1em;
+		margin-right: 0.3em;
+		vertical-align: -0.15em;
+		fill: none;
+		stroke: currentColor;
+		stroke-width: 1.6;
+	}
+
+	.artist .dot {
+		fill: currentColor;
+		stroke: none;
 	}
 
 	.details {
