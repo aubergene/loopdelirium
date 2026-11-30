@@ -39,7 +39,19 @@
 						>
 					</td>
 					{#each fields as field}
-						<td class:empty={!artwork[field]} class={field}>{artwork[field] || '—'}</td>
+						<td class:empty={!artwork[field]} class={field}>
+							{#if !artwork[field]}
+								—
+							{:else if field === 'title'}
+								<a href={resolve('/staying-with-the-friction/[id]', { id: artwork.id })}
+									>{artwork.title}</a
+								>
+							{:else if field === 'instagram'}
+								<a href="https://www.instagram.com/{artwork.instagram}">@{artwork.instagram}</a>
+							{:else}
+								{artwork[field]}
+							{/if}
+						</td>
 					{/each}
 					<td class="images" class:empty={!artwork.images.length}>
 						{#each artwork.images as image}
