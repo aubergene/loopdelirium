@@ -10,6 +10,14 @@
 </svelte:head>
 
 <div class="sheet">
+	<div class="card">
+		<div>
+			<div class="title">loop[delirium]</div>
+			<div class="artist">@loopdelirium on Instagram</div>
+		</div>
+		<QrCode value="https://www.instagram.com/loopdelirium" size={120} />
+	</div>
+
 	{#each artworks as artwork}
 		<div class="card">
 			<div>
