@@ -2,7 +2,8 @@ import type { RequestHandler } from './$types';
 import { readFileSync } from 'fs';
 
 // Loaded once at startup — safe for static prerender and adapter-node.
-const fullFont = JSON.parse(readFileSync('static/fonts/google-sans-light.json', 'utf-8'));
+// The wordmark has its own glyph outlines, separate from the screensaver's Google Sans.
+const fullFont = JSON.parse(readFileSync('static/fonts/wordmark.json', 'utf-8'));
 
 // Fixed set of glyphs needed by the main page.
 const MAIN_CHARS = new Set('loop [delirium]  ');

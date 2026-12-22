@@ -14,7 +14,8 @@
 		"convert-font": "tsx scripts/convert-font.ts",
 		"release": "vite build && gh-pages -d build -t",
 		"fetch-artworks": "tsx scripts/fetch-artworks.ts",
-		"fetch-images": "tsx scripts/fetch-images.ts"
+		"fetch-images": "tsx scripts/fetch-images.ts",
+		"deploy-media": "pnpm dlx wrangler pages deploy media --project-name loopdelirium-media --branch main"
 	},
 	"devDependencies": {
 		"@sveltejs/adapter-auto": "^8.0.0",

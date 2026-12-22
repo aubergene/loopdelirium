@@ -43,7 +43,7 @@
 		padding: 1em;
 		background: #fff;
 		color: #000;
-		font-family: Helvetica, sans-serif;
+		font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
 		font-weight: normal;
 	}
 

@@ -155,7 +155,7 @@
 
 	a {
 		text-decoration: underline;
-		text-decoration-color: rgb(200 232 255 / 0.3);
+		text-decoration-color: rgb(255 255 255 / 0.3);
 		text-decoration-thickness: 1px;
 		text-underline-offset: 0.25em;
 		transition: text-decoration-color 0.2s;
@@ -284,7 +284,7 @@
 	.artwork:target {
 		margin: 0 calc(-1 * var(--gutter));
 		padding-inline: var(--gutter);
-		background: rgb(200 232 255 / 0.05);
+		background: rgb(255 255 255 / 0.05);
 		box-shadow: inset 2px 0 0 var(--fg);
 	}
 
@@ -313,7 +313,7 @@
 	.description {
 		max-width: 65ch;
 		margin-top: 1.25rem;
-		color: rgb(200 232 255 / 0.82);
+		color: rgb(255 255 255 / 0.82);
 		line-height: 1.65;
 	}
 

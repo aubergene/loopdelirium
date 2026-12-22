@@ -30,6 +30,17 @@ pnpm release
 Builds the site and pushes `build/` to the `gh-pages` branch, which GitHub Pages
 serves at the domain in `static/CNAME`. It doesn't push `main`, so `git push` too.
 
+### Media
+
+The home page promo video and the 360° interactive tour are too big for the repo. They live
+in `media/` (git-ignored, so not in a fresh clone) and are served from
+`https://media.loopdelirium.com` (set in `src/lib/media.ts`), a Cloudflare Pages project in
+the loop[delirium] Cloudflare account. After changing them:
+
+```bash
+pnpm deploy-media
+```
+
 ## Pages
 
 - `/` — home, with the animated logo (tilt on phones, mouse on desktop)

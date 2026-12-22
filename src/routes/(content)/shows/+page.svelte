@@ -81,7 +81,7 @@
 		font-size: 1.375rem;
 		font-weight: 300;
 		text-decoration: underline;
-		text-decoration-color: rgb(200 232 255 / 0.3);
+		text-decoration-color: rgb(255 255 255 / 0.3);
 		text-decoration-thickness: 1px;
 		text-underline-offset: 0.25em;
 		transition: text-decoration-color 0.2s;

@@ -1,5 +1,6 @@
 <script>
 	import { asset } from '$app/paths';
+	import { MEDIA_URL } from '#lib/media.js';
 
 	const artists = [
 		{ name: 'Nathan Bayliss', instagram: '_nate_bliss_' },
@@ -45,7 +46,14 @@
 
 	<div>
 		<p class="label">Exhibition · 2026</p>
-		<h1>STAYING WITH THE FRICTION</h1>
+		<h1 class="title-image">
+			<img
+				src={asset('img/staying-with.png')}
+				alt="STAYING WITH THE FRICTION"
+				width="1196"
+				height="228"
+			/>
+		</h1>
 		<p class="lede">
 			Curated by loop[delirium], presented by
 			<a href="https://hyphastudios.com/">Hypha Studios</a>
@@ -80,6 +88,11 @@
 				</dd>
 			</div>
 		</dl>
+
+		<!-- The tour is hosted separately (see src/lib/media.ts). -->
+		<a class="tour-cta" href="{MEDIA_URL}/tour/" rel="external"
+			>Enter the interactive tour <span aria-hidden="true">→</span></a
+		>
 	</div>
 </section>
 
@@ -171,7 +184,7 @@
 
 	a {
 		text-decoration: underline;
-		text-decoration-color: rgb(200 232 255 / 0.3);
+		text-decoration-color: rgb(255 255 255 / 0.3);
 		text-decoration-thickness: 1px;
 		text-underline-offset: 0.25em;
 		transition: text-decoration-color 0.2s;
@@ -266,7 +279,7 @@
 	.description {
 		max-width: 65ch;
 		margin-top: 1.25rem;
-		color: rgb(200 232 255 / 0.82);
+		color: rgb(255 255 255 / 0.82);
 		line-height: 1.65;
 	}
 
@@ -305,9 +318,77 @@
 		line-height: 1.6;
 	}
 
+	.title-image {
+		margin: 0.9rem 0 1.5rem;
+		line-height: 0;
+	}
+
+	.title-image img {
+		display: block;
+		width: 100%;
+		max-width: 560px;
+		height: auto;
+	}
+
+	.tour-cta {
+		display: flex;
+		justify-content: space-between;
+		align-items: center;
+		gap: 1rem;
+		margin-top: 1.75rem;
+		padding: 1.15rem 1.4rem;
+		background: #fff;
+		color: #000;
+		font-size: 0.9375rem;
+		font-weight: 700;
+		letter-spacing: 0.08em;
+		text-transform: uppercase;
+		text-decoration: none;
+		transition:
+			background 0.15s,
+			color 0.15s;
+	}
+
+	.tour-cta:hover,
+	.tour-cta:focus-visible {
+		background: #5b2bff;
+		color: #fff;
+		outline: none;
+	}
+
+	/* Mobile: poster, then the tour button, then the details. The title image repeats the
+	   poster's lettering, so hide it. */
 	@media (max-width: 720px) {
 		.intro {
-			grid-template-columns: 1fr;
+			display: flex;
+			flex-direction: column;
+			align-items: stretch;
+			gap: 0;
+		}
+
+		.intro > div {
+			display: contents;
+		}
+
+		.intro > div > * {
+			order: 2;
+		}
+
+		.intro .poster {
+			order: 0;
+		}
+
+		.intro .tour-cta {
+			order: 1;
+			margin: 1rem 0 2.25rem;
+		}
+
+		.title-image {
+			display: none;
+		}
+
+		.lede {
+			margin-top: 1rem;
 		}
 	}
 </style>

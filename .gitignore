@@ -19,3 +19,8 @@ Thumbs.db
 # Vite
 vite.config.js.timestamp-*
 vite.config.ts.timestamp-*
+
+# Heavy media (promo video, 360° tour), hosted on media.loopdelirium.com via `pnpm deploy-media`
+/media
+
+/.wrangler

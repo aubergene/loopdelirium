@@ -1,5 +1,6 @@
 <script lang="ts">
 	import { resolve } from '$app/paths';
+	import { MEDIA_URL } from '#lib/media.js';
 	import { prefersReducedMotion } from 'svelte/motion';
 	import TextOnCurve from '#lib/TextOnCurve.svelte';
 	import { torusSpiral, torusNormal } from '#lib/curves.js';
@@ -67,6 +68,53 @@
 	$effect(() => {
 		hasMouse = matchMedia('(hover: hover) and (pointer: fine)').matches;
 	});
+	// Promo playlist over the logo: v01, then the intro, then back to v01, forever. Both are
+	// stacked so the switch has no gap. Muted so browsers allow autoplay; reduced motion gets
+	// the poster.
+	const PROMOS = [
+		{
+			full: `${MEDIA_URL}/video/promo-v01.mp4`,
+			small: `${MEDIA_URL}/video/promo-v01-mobile.mp4`,
+			poster: `${MEDIA_URL}/video/promo-v01-poster.jpg`,
+		},
+		{
+			full: `${MEDIA_URL}/video/promo-intro.mp4`,
+			small: `${MEDIA_URL}/video/promo-intro-mobile.mp4`,
+			poster: undefined,
+		},
+	];
+	let promoVideos = $state<HTMLVideoElement[]>([]);
+	let activePromo = $state(0);
+	let smallPromo = $state(false);
+	$effect(() => {
+		// Phones and Data Saver get the 540p encodes (~12 MB for both instead of ~26 MB).
+		const connection = (navigator as Navigator & { connection?: { saveData?: boolean } })
+			.connection;
+		smallPromo = matchMedia('(max-width: 820px)').matches || !!connection?.saveData;
+	});
+	$effect(() => {
+		const videos = promoVideos;
+		if (videos.length < PROMOS.length || prefersReducedMotion.current) return;
+		const cleanups = videos.map((video, i) => {
+			const onEnded = () => {
+				const next = (i + 1) % videos.length;
+				videos[next].currentTime = 0;
+				videos[next].play().catch(() => {});
+				activePromo = next;
+			};
+			video.addEventListener('ended', onEnded);
+			return () => video.removeEventListener('ended', onEnded);
+		});
+		// Fetch the second video only once the first is buffered, so they don't compete on load.
+		const onBuffered = () => (videos[1].preload = 'auto');
+		videos[0].addEventListener('canplaythrough', onBuffered, { once: true });
+		videos[0].play().catch(() => {});
+		return () => {
+			cleanups.forEach((cleanup) => cleanup());
+			videos[0].removeEventListener('canplaythrough', onBuffered);
+		};
+	});
+
 	const hint = $derived(
 		prefersReducedMotion.current
 			? null
@@ -110,6 +158,24 @@
 		/>
 	</div>
 
+	<a
+		class="promo"
+		href={resolve('/(content)/staying-with-the-friction')}
+		aria-label="Staying with the Friction: go to the show"
+	>
+		{#each PROMOS as promo, i (promo.full)}
+			<video
+				bind:this={promoVideos[i]}
+				class:on={activePromo === i}
+				src={smallPromo ? promo.small : promo.full}
+				poster={promo.poster}
+				muted
+				playsinline
+				preload={i === 0 ? 'auto' : 'metadata'}
+			></video>
+		{/each}
+	</a>
+
 	<header class="corner top-left">
 		<h1>loop[delirium]</h1>
 		<p class="muted">art collective</p>
@@ -143,7 +209,7 @@
 		height: 100vh;
 		height: 100svh;
 		overflow: hidden;
-		background: radial-gradient(ellipse 60% 55% at 50% 50%, #141832 0%, #0a0a14 70%);
+		background: #000;
 	}
 
 	.logo {
@@ -156,6 +222,31 @@
 		height: 100%;
 		aspect-ratio: auto;
 		background: transparent;
+	}
+
+	.promo {
+		position: fixed;
+		top: 50%;
+		left: 50%;
+		z-index: 1;
+		display: block;
+		height: min(64svh, 150vw);
+		aspect-ratio: 9 / 16;
+		transform: translate(-50%, -50%);
+	}
+
+	.promo video {
+		position: absolute;
+		inset: 0;
+		display: block;
+		width: 100%;
+		height: 100%;
+		object-fit: cover;
+		visibility: hidden;
+	}
+
+	.promo video.on {
+		visibility: visible;
 	}
 
 	.corner {
@@ -197,6 +288,7 @@
 
 	h1 {
 		letter-spacing: 0.01em;
+		font-weight: 700;
 	}
 
 	.muted {
@@ -229,7 +321,7 @@
 	.label a,
 	.top-right a {
 		text-decoration: underline;
-		text-decoration-color: rgb(200 232 255 / 0.3);
+		text-decoration-color: rgb(255 255 255 / 0.3);
 		text-decoration-thickness: 1px;
 		text-underline-offset: 0.25em;
 		transition: text-decoration-color 0.2s;
@@ -256,9 +348,9 @@
 
 	button.hint {
 		padding: 0.5rem 0.8rem;
-		border: 1px solid rgb(200 232 255 / 0.3);
+		border: 1px solid rgb(255 255 255 / 0.3);
 		border-radius: 999px;
-		background: rgb(10 10 20 / 0.6);
+		background: rgb(0 0 0 / 0.6);
 		color: var(--fg);
 		font-family: inherit;
 		cursor: pointer;

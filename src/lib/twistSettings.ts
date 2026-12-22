@@ -21,7 +21,7 @@ export type TwistSettings = {
 // Matches the home page logo.
 export const DEFAULT_SETTINGS: TwistSettings = {
 	text: 'loop [delirium]  ',
-	color: '#c8e8ff',
+	color: '#ffffff',
 	torusTurns: 1,
 	tubeTurns: 3,
 	torusR: 0.83,

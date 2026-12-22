@@ -38,7 +38,7 @@
 
 	const SS_KEY = 'screensaver-v1';
 	const SS_DEFAULTS: ScreensaverSettings = {
-		background: '#0a0a14',
+		background: '#000000',
 		wakeLock: true,
 		audio: {
 			enabled: false,
@@ -254,7 +254,7 @@
 		padding: 0.45rem 0.8rem;
 		border: 1px solid var(--faint);
 		border-radius: 999px;
-		background: rgb(10 10 20 / 0.6);
+		background: rgb(0 0 0 / 0.6);
 		color: var(--muted);
 		font: inherit;
 		font-size: 0.75rem;

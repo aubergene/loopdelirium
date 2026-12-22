@@ -86,7 +86,7 @@
 		margin-left: 0.4em;
 		color: var(--muted);
 		text-decoration: underline;
-		text-decoration-color: rgb(200 232 255 / 0.3);
+		text-decoration-color: rgb(255 255 255 / 0.3);
 		text-decoration-thickness: 1px;
 		text-underline-offset: 0.25em;
 	}
@@ -125,7 +125,7 @@
 
 	.text {
 		margin-bottom: 1em;
-		color: rgb(200 232 255 / 0.82);
+		color: rgb(255 255 255 / 0.82);
 		font-size: 1.0625rem;
 		line-height: 1.65;
 	}

@@ -38,7 +38,7 @@
 		padding: 1cm;
 		background: #fff;
 		color: #000;
-		font-family: 'Google Sans Flex', sans-serif;
+		font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
 		font-weight: 300;
 	}
 

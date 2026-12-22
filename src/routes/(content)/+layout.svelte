@@ -18,6 +18,7 @@
 	}
 
 	.site-header a {
+		font-weight: 700;
 		text-decoration: none;
 	}
 

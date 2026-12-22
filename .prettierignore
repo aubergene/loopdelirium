@@ -2,3 +2,6 @@
 package-lock.json
 pnpm-lock.yaml
 yarn.lock
+
+# Heavy media, hosted separately; keep as delivered
+media/

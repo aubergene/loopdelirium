@@ -18,7 +18,8 @@
 		rotationSpeed = 0,
 		viewYaw = 0.4,
 		viewPitch = 0.3,
-		color = '#c8e8ff',
+		color = '#ffffff',
+		strokeWidth = 1.5,
 		letterSpacing = 0,
 		smoothing = 0,
 	}: {
@@ -33,6 +34,8 @@
 		viewYaw?: number;
 		viewPitch?: number;
 		color?: string;
+		// Outline width in CSS pixels.
+		strokeWidth?: number;
 		letterSpacing?: number;
 		// Time constant (seconds) for easing scrollSpeed, rotationSpeed and viewPitch
 		// towards their prop values. 0 = apply changes instantly.
@@ -43,7 +46,7 @@
 
 	// baseS = arc-length position of the character's left edge
 	type Placement = { glyph: GlyphEntry; baseS: number };
-	type WorkEntry = { glyph: GlyphEntry; s0: number; facingZ: number; depth: number };
+	type WorkEntry = { glyph: GlyphEntry; s0: number; depth: number };
 
 	let placements: Placement[] = [];
 	let work: WorkEntry[] = [];
@@ -87,7 +90,6 @@
 		work = result.map(() => ({
 			glyph: font.glyphs[' '] ?? { advance: 1, cmds: [] },
 			s0: 0,
-			facingZ: 0,
 			depth: 0,
 		}));
 	});
@@ -117,7 +119,9 @@
 			const hh = canvas.height / 2;
 
 			ctx.clearRect(0, 0, canvas.width, canvas.height);
-			ctx.fillStyle = color;
+			ctx.strokeStyle = color;
+			ctx.lineWidth = strokeWidth * devicePixelRatio;
+			ctx.lineJoin = 'round';
 
 			const cy = Math.cos(viewYaw + yawAngle),
 				sy = Math.sin(viewYaw + yawAngle);
@@ -136,22 +140,18 @@
 			for (let i = 0; i < n; i++) {
 				const { glyph, baseS } = placements[i];
 				const s0 = (((baseS + sOffset) % len) + len) % len;
-				// Use glyph centre for depth sort and facing
+				// Use glyph centre for depth sort
 				const midS = (s0 + (glyph.advance / 2) * arcPerUnit) % len;
 				const midFrame = frameAt(curve, arcToT(arcTable, midS, len), normalFn);
 				work[i].glyph = glyph;
 				work[i].s0 = s0;
-				work[i].facingZ = applyViewZ(midFrame.N, cy, sy, cx, sx);
 				work[i].depth = applyViewZ(midFrame.P, cy, sy, cx, sx);
 			}
 			work.length = n;
 			work.sort((a, b) => a.depth - b.depth);
 
 			for (let i = 0; i < n; i++) {
-				const { glyph, s0, facingZ } = work[i];
-				const alpha = facingZ < 0 ? Math.min(1, -facingZ * 1.5) : Math.min(0.35, facingZ * 0.5);
-				if (alpha < 0.01) continue;
-				ctx.globalAlpha = alpha;
+				const { glyph, s0 } = work[i];
 
 				// zoom*baseScale is applied to the projection, not here — keeps text/torus ratio fixed.
 				const renderUnit = arcPerUnit;
@@ -197,9 +197,8 @@
 					}
 				}
 				ctx.closePath();
-				ctx.fill();
+				ctx.stroke();
 			}
-			ctx.globalAlpha = 1;
 		}
 
 		function loop(now: number) {
@@ -233,7 +232,7 @@
 		display: block;
 		width: 100%;
 		aspect-ratio: 16 / 9;
-		background: #0a0a14;
+		background: #000000;
 	}
 
 	@media (max-width: 600px) {
