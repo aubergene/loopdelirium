@@ -85,20 +85,21 @@
 	];
 	let promoVideos = $state<HTMLVideoElement[]>([]);
 	let activePromo = $state(0);
-	// null until mounted: the prerendered HTML has no src, so phones never start fetching the
-	// desktop file, and play() is only called once the right src is in place (changing src
-	// after play() aborts it).
-	let smallPromo = $state<boolean | null>(null);
 	$effect(() => {
+		const videos = promoVideos;
+		if (videos.length < PROMOS.length) return;
+		// The prerendered HTML has no src, so phones never start fetching the desktop file. src is
+		// set here rather than in the template so it is in place before play(): this effect runs
+		// before the template's attribute updates, and setting src after play() aborts it.
 		// Phones and Data Saver get the 540p encodes (~12 MB for both instead of ~26 MB).
 		const connection = (navigator as Navigator & { connection?: { saveData?: boolean } })
 			.connection;
-		smallPromo = matchMedia('(max-width: 820px)').matches || !!connection?.saveData;
-	});
-	$effect(() => {
-		const videos = promoVideos;
-		if (smallPromo === null || videos.length < PROMOS.length || prefersReducedMotion.current)
-			return;
+		const small = matchMedia('(max-width: 820px)').matches || !!connection?.saveData;
+		videos.forEach((video, i) => {
+			const src = small ? PROMOS[i].small : PROMOS[i].full;
+			if (video.getAttribute('src') !== src) video.src = src;
+		});
+		if (prefersReducedMotion.current) return;
 		// iOS only autoplays inline video that is muted as a property, not just an attribute.
 		for (const video of videos) video.muted = true;
 		const cleanups = videos.map((video, i) => {
@@ -173,7 +174,6 @@
 			<video
 				bind:this={promoVideos[i]}
 				class:on={activePromo === i}
-				src={smallPromo === null ? undefined : smallPromo ? promo.small : promo.full}
 				poster={promo.poster}
 				muted
 				playsinline
