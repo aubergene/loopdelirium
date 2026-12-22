@@ -88,9 +88,9 @@
 			</div>
 		</dl>
 
-		<!-- The tour is a static page in static/tour/, outside the SvelteKit router, so load it in
+		<!-- The tour is a static page in static/staying-with-the-friction/tour/, outside the SvelteKit router, so load it in
 		     full (rel=external also keeps the prerender crawler off it). Its data is on media.loopdelirium.com. -->
-		<a class="tour-cta" href="/tour/" rel="external"
+		<a class="tour-cta" href="/staying-with-the-friction/tour/" rel="external"
 			>Enter the interactive tour <span aria-hidden="true">→</span></a
 		>
 	</div>

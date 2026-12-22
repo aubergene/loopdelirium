@@ -9,7 +9,7 @@ pages and deployment.
 - Deploy with `pnpm release` (builds and pushes `build/` to `gh-pages`), and `git push` `main` too.
 - The promo video and the 360° tour's images and data are too big for git. They live in the
   git-ignored `media/` folder and are served from `https://media.loopdelirium.com` (Cloudflare
-  Pages, set in `src/lib/media.ts`). The tour page itself is `static/tour/` on the main site, so
+  Pages, set in `src/lib/media.ts`). The tour page itself is `static/staying-with-the-friction/tour/` on the main site, so
   its artwork popups (same-origin iframes of the artwork pages) work; `media/_headers` allows it
   to fetch the data cross-origin. Upload changes with `pnpm deploy-media` from a normal terminal (it needs
   a browser login the first time). Don't add large video or image sets to `static/`.

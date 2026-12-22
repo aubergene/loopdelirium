@@ -5,4 +5,4 @@ yarn.lock
 
 # Heavy media, hosted separately, and the tour page that loads it; keep as delivered
 media/
-static/tour/
+static/staying-with-the-friction/tour/

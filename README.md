@@ -35,8 +35,8 @@ serves at the domain in `static/CNAME`. It doesn't push `main`, so `git push` to
 The home page promo video and the 360° interactive tour's images and data are too big for the
 repo. They live in `media/` (git-ignored, so not in a fresh clone) and are served from
 `https://media.loopdelirium.com` (set in `src/lib/media.ts`), a Cloudflare Pages project in
-the loop[delirium] Cloudflare account. The tour page itself is `static/tour/` on the main
-site, so its artwork popups can reach the artwork pages. After changing the media:
+the loop[delirium] Cloudflare account. The tour page itself is
+`static/staying-with-the-friction/tour/` on the main site, so its artwork popups can reach the artwork pages. After changing the media:
 
 ```bash
 pnpm deploy-media
