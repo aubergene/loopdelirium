@@ -50,6 +50,9 @@ pnpm deploy-media
 - `/staying-with-the-friction/<id>` — a minimal page per artwork, in place of wall text,
   linked from QR codes. Addressed by the sheet's id so the codes survive renames.
 - `/staying-with-the-friction/qr-codes` — printable QR codes for those pages
+- `/staying-with-the-friction/tour/` — 360° interactive tour of the show (`static/`, data on the
+  media site)
+- `/tour` — redirects to the current show's tour; repoint `static/tour/index.html` for the next show
 - `/not-yet-but-soon` — the 2024 exhibition; artworks come from
   `src/lib/data/not-yet-but-soon-artworks.csv`
 - `/not-yet-but-soon/cards` — printable wall labels with QR codes linking to each artwork
