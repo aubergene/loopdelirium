@@ -3,5 +3,6 @@ package-lock.json
 pnpm-lock.yaml
 yarn.lock
 
-# Heavy media, hosted separately; keep as delivered
+# Heavy media, hosted separately, and the tour page that loads it; keep as delivered
 media/
+static/tour/

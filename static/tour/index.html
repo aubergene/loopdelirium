@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Interactive tour · STAYING WITH THE FRICTION - loop[delirium]</title>
+<meta name="description" content="Walk through STAYING WITH THE FRICTION at Hypha Gallery South Bank in 360°.">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<style>
+  html, body { margin: 0; height: 100%; background: #000; color: #fff; overflow: hidden;
+               font: 400 15px/1.45 "Helvetica Neue", Helvetica, Arial, sans-serif; -webkit-font-smoothing: antialiased; }
+  pano-tour { position: fixed; inset: 0; background: #000; }
+  .btn { display: inline-flex; align-items: center; gap: .6rem; padding: .7rem 1rem; border: 0; background: #fff; color: #000;
+         font: 700 .8125rem/1 "Helvetica Neue", Helvetica, Arial, sans-serif; letter-spacing: .08em; text-transform: uppercase;
+         text-decoration: none; cursor: pointer; }
+  .btn:hover, .btn:focus-visible { background: #000; color: #fff; outline: 2px solid #fff; outline-offset: -2px; }
+  .exit { position: fixed; top: 16px; right: 16px; z-index: 1; }
+  .hint { position: fixed; left: 16px; bottom: 16px; z-index: 1; margin: 0; font-size: .6875rem; letter-spacing: .14em;
+          text-transform: uppercase; pointer-events: none; text-shadow: 0 0 6px #000, 0 0 2px #000; }
+
+  /* Artwork page in a panel over the tour; the tour stays visible around it. */
+  .work { position: fixed; inset: 0; z-index: 2; display: none; place-items: center; background: rgba(0, 0, 0, .35); }
+  .work.open { display: grid; }
+  .panel { position: relative; width: min(44rem, calc(100vw - 2 * clamp(16px, 6vw, 96px)));
+           height: calc(100svh - 2 * clamp(16px, 7vh, 80px)); background: #000; outline: 1px solid #fff; }
+  .panel iframe { width: 100%; height: 100%; border: 0; display: block; background: #000; }
+  .close { position: absolute; top: 0; right: 0; z-index: 1; }
+
+  @media (width <= 600px) { .hint { display: none; } }
+</style>
+<script type="module" src="pano-tour.js"></script>
+</head>
+<body>
+<pano-tour id="tour" src="https://media.loopdelirium.com/tour/data/tour.json" controls></pano-tour>
+<a class="btn exit" href="/staying-with-the-friction">Exit tour <span aria-hidden="true">×</span></a>
+<p class="hint">Drag to look · Click to move · Click a work to read more</p>
+<div class="work" id="work" role="dialog" aria-modal="true" aria-label="Artwork">
+  <div class="panel">
+    <button class="btn close" id="close" type="button">Close <span aria-hidden="true">×</span></button>
+    <iframe id="frame" title="Artwork details"></iframe>
+  </div>
+</div>
+<script>
+  const tour = document.getElementById('tour');
+  const work = document.getElementById('work');
+  const frame = document.getElementById('frame');
+
+  tour.addEventListener('hotspotclick', (e) => {
+    const url = e.detail.hotspot.url;
+    if (!url) return;
+    e.preventDefault();
+    if (tour.playing) tour.stop();
+    frame.src = url;
+    work.classList.add('open');
+    document.getElementById('close').focus();
+  });
+
+  // The artwork page is same-origin: drop its back-to-show label (the Close button does that job)
+  // and send any link the visitor follows to the whole window rather than inside the panel.
+  frame.addEventListener('load', () => {
+    const doc = frame.contentDocument;
+    if (!doc || frame.src === 'about:blank') return;
+    const style = doc.createElement('style');
+    style.textContent = 'main > .label:first-child{visibility:hidden}';
+    doc.head.append(style);
+    const base = doc.createElement('base');
+    base.target = '_top';
+    doc.head.prepend(base);
+  });
+
+  const close = () => {
+    work.classList.remove('open');
+    frame.src = 'about:blank';
+    tour.focus?.();
+  };
+  document.getElementById('close').addEventListener('click', close);
+  work.addEventListener('click', (e) => { if (e.target === work) close(); });
+  addEventListener('keydown', (e) => { if (e.key === 'Escape' && work.classList.contains('open')) close(); });
+</script>
+</body>
+</html>

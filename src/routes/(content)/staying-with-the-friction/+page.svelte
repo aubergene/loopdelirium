@@ -1,6 +1,5 @@
 <script>
 	import { asset } from '$app/paths';
-	import { MEDIA_URL } from '#lib/media.js';
 
 	const artists = [
 		{ name: 'Nathan Bayliss', instagram: '_nate_bliss_' },
@@ -89,8 +88,9 @@
 			</div>
 		</dl>
 
-		<!-- The tour is hosted separately (see src/lib/media.ts). -->
-		<a class="tour-cta" href="{MEDIA_URL}/tour/" rel="external"
+		<!-- The tour is a static page in static/tour/, outside the SvelteKit router, so load it in
+		     full (rel=external also keeps the prerender crawler off it). Its data is on media.loopdelirium.com. -->
+		<a class="tour-cta" href="/tour/" rel="external"
 			>Enter the interactive tour <span aria-hidden="true">→</span></a
 		>
 	</div>
