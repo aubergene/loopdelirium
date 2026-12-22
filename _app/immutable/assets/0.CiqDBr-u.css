@@ -1,0 +1,1 @@
+:root{--bg:#000;--fg:#fff;--muted:#ffffff8c;--faint:#ffffff24;--gutter:clamp(1rem, 3.5vw, 2.5rem);--lightningcss-light: ;--lightningcss-dark:initial;color-scheme:dark}html,body{background:var(--bg);color:var(--fg);-webkit-font-smoothing:antialiased;margin:0;font-family:Helvetica Neue,Helvetica,Arial,sans-serif;font-weight:300}a{color:var(--fg)}
