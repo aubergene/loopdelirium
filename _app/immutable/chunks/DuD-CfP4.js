@@ -1,1 +1,0 @@
-var e=`https://media.loopdelirium.com`;export{e as t};
