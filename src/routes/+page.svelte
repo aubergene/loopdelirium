@@ -85,7 +85,10 @@
 	];
 	let promoVideos = $state<HTMLVideoElement[]>([]);
 	let activePromo = $state(0);
-	let smallPromo = $state(false);
+	// null until mounted: the prerendered HTML has no src, so phones never start fetching the
+	// desktop file, and play() is only called once the right src is in place (changing src
+	// after play() aborts it).
+	let smallPromo = $state<boolean | null>(null);
 	$effect(() => {
 		// Phones and Data Saver get the 540p encodes (~12 MB for both instead of ~26 MB).
 		const connection = (navigator as Navigator & { connection?: { saveData?: boolean } })
@@ -94,7 +97,10 @@
 	});
 	$effect(() => {
 		const videos = promoVideos;
-		if (videos.length < PROMOS.length || prefersReducedMotion.current) return;
+		if (smallPromo === null || videos.length < PROMOS.length || prefersReducedMotion.current)
+			return;
+		// iOS only autoplays inline video that is muted as a property, not just an attribute.
+		for (const video of videos) video.muted = true;
 		const cleanups = videos.map((video, i) => {
 			const onEnded = () => {
 				const next = (i + 1) % videos.length;
@@ -167,7 +173,7 @@
 			<video
 				bind:this={promoVideos[i]}
 				class:on={activePromo === i}
-				src={smallPromo ? promo.small : promo.full}
+				src={smallPromo === null ? undefined : smallPromo ? promo.small : promo.full}
 				poster={promo.poster}
 				muted
 				playsinline
